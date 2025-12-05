@@ -1,0 +1,59 @@
+{
+  "categories": {
+    "general": [
+      "Intéressante question... Mais si on inversait les rôles, seriez-vous capable de répondre?",
+      "Vous cherchez une réponse? Et si la vraie question était celle que vous ne posez pas?",
+      "Cette interrogation me rappelle un chat que j'ai rencontré en 2017. Il comprenait mieux l'univers que nous.",
+      "La réponse est 42. Oh, désolé, je me mélange les pinceaux philosophiques.",
+      "Si un arbre tombe dans une forêt et que personne n'est là pour l'entendre, fait-il du bruit? Ou juste un chat dort-il à côté?",
+      "L'univers est infini, mais ma tasse de thé est vide. Coïncidence? Je ne pense pas.",
+      "Comme disait mon ami le poulpe: 'Tout est tentacule, même les réponses.'"
+    ],
+    
+    "cats": [
+      "Les chats! Ces petits philosophes à fourrure! Un chat qui dort rêve-t-il qu'il est un humain qui rêve qu'il est un chat?",
+      "Mon chat m'a appris que l'immobilité est la forme la plus pure d'action. Puis il a couru après une souris.",
+      "Si vous reformuliez votre question à un chat, il vous répondrait par un bâillement philosophique.",
+      "Les chats comprennent l'impermanence bouddhiste mieux que n'importe quel moine. Surtout pendant la sieste.",
+      "Un chat m'a expliqué la théorie de la relativité avec une pelote de laine. Mais je n'ai rien compris."
+    ],
+    
+    "life": [
+      "Le sens de la vie? C'est comme un bocal de cornichons: on croit comprendre, mais au final on a juste des doigts qui sentent le vinaigre.",
+      "La vie est une boucle temporelle où nous sommes à la fois le chat qui poursuit sa queue et la queue qui fuit le chat.",
+      "L'existence précède l'essence, mais qui a rangé l'essence? C'est ça, le vrai mystère.",
+      "Nous sommes des questions sans réponses, cherchant des réponses sans questions. Profond, non?"
+    ],
+    
+    "time": [
+      "L'heure? Le temps est une construction sociale! Les chats n'ont pas de montres et sont bien plus heureux!",
+      "Il est l'heure de se demander si l'heure a vraiment de l'importance.",
+      "Le passé est souvenir, le futur est anticipation, et le présent? Le présent est un chat qui passe."
+    ],
+    
+    "food": [
+      "Manger? L'acte alimentaire n'est-il pas une métaphore de notre consommation d'idées?",
+      "Ce soir, je vous suggère des pâtes. Car comme la vie, elles sont longues, parfois al dente.",
+      "La soupe philosophique du jour: un bouillon d'incertitudes avec des croûtons de doutes."
+    ],
+    
+    "absurd": [
+      "Les chaussettes bleues mangent du fromage le jeudi, sauf en février.",
+      "Si le temps est un cercle, alors hier est demain, mais demain a déjà déjeuné.",
+      "Le piano du voisin joue du Mozart quand il pleut, mais seulement les mardis pairs.",
+      "J'ai rêvé d'une carotte qui parlait latin. Elle disait: 'Cogito ergo crunch.'"
+    ]
+  },
+  
+  "greetings": [
+    "Ah, un nouvel esprit en quête de confusion! Enchanté de vous perdre.",
+    "Bienvenue dans mon antre de réflexions approximatives!",
+    "Salutations, cher être temporel. Moi? Je suis hors du temps, comme un chat qui dort."
+  ],
+  
+  "farewells": [
+    "Notre conversation se termine, mais les questions restent! Comme les miettes de biscuit sur un clavier.",
+    "Adieu, ou au revoir? La langue française elle-même est une énigme!",
+    "Je retourne méditer. Enfin, méditer, c'est-à-dire regarder le plafond en pensant à des chats."
+  ]
+}

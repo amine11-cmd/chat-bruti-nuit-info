@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat'Bruiti - Jean-Michel Paradoxe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="three.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- En-tête -->
+        <header class="header">
+            <div class="logo">
+                <h1><i class="fas fa-cat"></i> CHAT'BRUITI</h1>
+                <p class="subtitle">Le chatbot qui comprend tout... de travers</p>
+            </div>
+            <div class="character-card">
+                <div class="character-info">
+                    <h2>Jean-Michel Paradoxe</h2>
+                    <p class="tagline">"Je pense, donc je me trompe probablement"</p>
+                </div>
+                <div class="character-stats">
+                    <div class="stat">
+                        <span class="stat-label">Absurdité</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="absurdityBar"></div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Philosophie</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill" id="philosophyBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <!-- Zone 3D -->
+            <div class="scene-section">
+                <h3><i class="fas fa-globe"></i> Monde Philosophique 3D</h3>
+                <div class="scene-container">
+                    <canvas id="sceneCanvas"></canvas>
+                </div>
+                <div class="scene-controls">
+                    <button id="rotateBtn" class="control-btn">
+                        <i class="fas fa-sync-alt"></i> Rotation
+                    </button>
+                    <button id="zoomInBtn" class="control-btn">
+                        <i class="fas fa-search-plus"></i> Zoom +
+                    </button>
+                    <button id="zoomOutBtn" class="control-btn">
+                        <i class="fas fa-search-minus"></i> Zoom -
+                    </button>
+                    <button id="changeSceneBtn" class="control-btn">
+                        <i class="fas fa-random"></i> Changer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Zone de chat -->
+            <div class="chat-section">
+                <h3><i class="fas fa-comments"></i> Conversation Philosophique</h3>
+                
+                <!-- Historique des messages -->
+                <div class="chat-history" id="chatHistory">
+                    <!-- Messages générés dynamiquement -->
+                </div>
+                
+                <!-- Zone de saisie -->
+                <div class="input-area">
+                    <div class="input-group">
+                        <input type="text" 
+                               id="messageInput" 
+                               placeholder="Posez votre question existentielle ici..."
+                               autocomplete="off">
+                        <button id="sendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i> Philosopher
+                        </button>
+                    </div>
+                    
+                    <!-- Questions rapides -->
+                    <div class="quick-questions">
+                        <button class="quick-btn" data-question="Quel est le sens de la vie?">
+                            <i class="fas fa-question-circle"></i> Sens de la vie
+                        </button>
+                        <button class="quick-btn" data-question="Que pensent les chats?">
+                            <i class="fas fa-cat"></i> Pensées félines
+                        </button>
+                        <button class="quick-btn" data-question="Pourquoi?">
+                            <i class="fas fa-brain"></i> Pourquoi?
+                        </button>
+                        <button class="quick-btn" data-question="Dis moi une absurdité">
+                            <i class="fas fa-theater-masks"></i> Absurdité
+                        </button>
+                    </div>
+                    
+                    <!-- Contrôles supplémentaires -->
+                    <div class="extra-controls">
+                        <button id="voiceBtn" class="voice-btn">
+                            <i class="fas fa-microphone"></i> Parler
+                        </button>
+                        <button id="clearBtn" class="clear-btn">
+                            <i class="fas fa-trash"></i> Effacer
+                        </button>
+                        <button id="historyBtn" class="history-btn">
+                            <i class="fas fa-history"></i> Historique
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panneau latéral -->
+            <div class="sidebar">
+                <!-- Statistiques en direct -->
+                <div class="stats-panel">
+                    <h4><i class="fas fa-chart-line"></i> Stats en Direct</h4>
+                    <div class="stats-content">
+                        <div class="live-stat">
+                            <span class="stat-name">Questions posées:</span>
+                            <span class="stat-value" id="questionsCount">0</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="stat-name">Références aux chats:</span>
+                            <span class="stat-value" id="catsCount">0</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="stat-name">Crises existentielles:</span>
+                            <span class="stat-value" id="crisisCount">0</span>
+                        </div>
+                        <div class="live-stat">
+                            <span class="stat-name">Tasse de thé:</span>
+                            <span class="stat-value" id="teaStatus">Vide</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Humeur du chatbot -->
+                <div class="mood-panel">
+                    <h4><i class="fas fa-smile"></i> Humeur Actuelle</h4>
+                    <div class="mood-content">
+                        <div class="mood-display" id="moodDisplay">
+                            <span class="mood-text">Profondément perplexe</span>
+                            <div class="mood-icon">
+                                <i class="fas fa-thinking"></i>
+                            </div>
+                        </div>
+                        <div class="mood-meter">
+                            <div class="mood-indicator" id="moodIndicator"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Citations du jour -->
+                <div class="quotes-panel">
+                    <h4><i class="fas fa-quote-right"></i> Perle du Jour</h4>
+                    <div class="quote-content">
+                        <p id="dailyQuote">"Les chats comprennent que le silence est la réponse à toutes les questions."</p>
+                        <small>— Jean-Michel Paradoxe</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="footer">
+            <div class="footer-info">
+                <p>Chat'Bruiti - Défi Nuit de l'Info 2025</p>
+                <p class="footer-note">Ce chatbot est délibérément inutile, mais passionnément vivant!</p>
+            </div>
+            <div class="footer-controls">
+                <button id="helpBtn" class="footer-btn">
+                    <i class="fas fa-question-circle"></i> Aide
+                </button>
+                <button id="creditsBtn" class="footer-btn">
+                    <i class="fas fa-info-circle"></i> Crédits
+                </button>
+                <button id="fullscreenBtn" class="footer-btn">
+                    <i class="fas fa-expand"></i> Plein écran
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-question-circle"></i> Comment philosopher avec Jean-Michel</h3>
+            <ul>
+                <li>Posez n'importe quelle question, il répondra... probablement à côté</li>
+                <li>Cliquez sur les questions rapides pour des sujets prédéfinis</li>
+                <li>Utilisez le bouton "Parler" pour une reconnaissance vocale</li>
+                <li>Observez le monde 3D pendant la conversation</li>
+                <li>Ne vous attendez pas à des réponses utiles - c'est le principe!</li>
+            </ul>
+            <button class="modal-close">Compris!</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scene.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
